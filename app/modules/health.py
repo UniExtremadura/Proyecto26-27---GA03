@@ -60,6 +60,10 @@ def salud():
 def metricas():
     return jsonify(_metricas())
 
+@bp.get("/health/lenta")
+def lenta():
+    time.sleep(40)
+    return "ok"
 
 @bp.app_errorhandler(500)
 def error_interno(_e):
